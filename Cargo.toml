@@ -1,0 +1,30 @@
+[package]
+name = "qanizk"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["hridambasu"]
+description = "QA-NIZK arguments and smooth projective hash functions for disjunctions of linear languages over pairing groups"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/hridambasu/qanizk"
+readme = "README.md"
+keywords = ["zero-knowledge", "nizk", "pairing", "cryptography", "sphf"]
+categories = ["cryptography", "algorithms"]
+exclude = [".github/"]
+
+[dependencies]
+ark-ec = "0.6.0"
+ark-serialize = { version = "0.6.0", features = ["derive"] }
+ark-std = { version = "0.6.0", features = ["std"] }
+
+[dev-dependencies]
+ark-bls12-381 = "0.6.0"
+ark-std = { version = "0.6.0", features = ["std", "getrandom"] }
+criterion = "0.8.2"
+
+[[bench]]
+name = "qanizk"
+harness = false
+
+[profile.test]
+opt-level = 3
